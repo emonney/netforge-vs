@@ -1,7 +1,5 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/emonney/netforge-vs/HEAD/Resources/icon.png" height="80" alt="NetForge" />
-  <img src="https://raw.githubusercontent.com/emonney/netforge-vs/HEAD/Resources/sep-x.png" height="80" alt="×" />
-  <img src="https://raw.githubusercontent.com/emonney/netforge-vs/HEAD/Resources/visual-studio.png" height="80" alt="Visual Studio" />
   <h1>NetForge for Visual Studio</h1>
   <p><strong>Scaffold a production-shaped ASP.NET Core 10 app — with a React 19 or Angular 22 frontend — in seconds, right inside Visual Studio.</strong></p>
 </div>
