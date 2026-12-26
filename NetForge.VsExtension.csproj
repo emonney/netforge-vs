@@ -28,6 +28,8 @@
     <CreateVsixContainer>true</CreateVsixContainer>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
     <IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
+    <!-- Without this the DLL names the build machine's folders, account name included. -->
+    <PathMap>$(MSBuildProjectDirectory)=/netforge-vs</PathMap>
     <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
     <!-- Don't auto-deploy into the Exp hive on a command-line build. -->
     <DeployExtension>false</DeployExtension>
