@@ -57,6 +57,14 @@ namespace NetForge.VsExtension.UI
             Revalidate();
         }
 
+        /// <summary>The curated themes are the React client's; Angular works its palette out from the accent colour.</summary>
+        private void Frontend_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (ThemePanel != null) ThemePanel.Visibility = IsAngular ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private bool IsAngular => ((CboFrontend.SelectedItem as ComboBoxItem)?.Tag as string) == "angular";
+
         // Wired to TextBox.TextChanged in XAML (must match the TextChangedEventHandler signature).
         private void Validate(object sender, TextChangedEventArgs e) => Revalidate();
 
@@ -106,6 +114,8 @@ namespace NetForge.VsExtension.UI
             catch { return null; }
         }
 
+        private static string Hex(byte r, byte g, byte b) => string.Format("#{0:x2}{1:x2}{2:x2}", r, g, b);
+
         private void PickColor_Click(object sender, RoutedEventArgs e)
         {
             using (var dlg = new System.Windows.Forms.ColorDialog { FullOpen = true, AnyColor = true })
@@ -114,7 +124,7 @@ namespace NetForge.VsExtension.UI
                 if (current.HasValue)
                     dlg.Color = System.Drawing.Color.FromArgb(current.Value.R, current.Value.G, current.Value.B);
                 if (dlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                    TxtBrandColor.Text = string.Format("#{0:X2}{1:X2}{2:X2}", dlg.Color.R, dlg.Color.G, dlg.Color.B);
+                    TxtBrandColor.Text = Hex(dlg.Color.R, dlg.Color.G, dlg.Color.B);
             }
         }
 
@@ -138,8 +148,10 @@ namespace NetForge.VsExtension.UI
             Location = (TxtLocation.Text ?? string.Empty).Trim();
             Frontend = ((CboFrontend.SelectedItem as ComboBoxItem)?.Tag as string) ?? "react";
             Database = ((CboDatabase.SelectedItem as ComboBoxItem)?.Tag as string) ?? "sqlite";
-            BrandTheme = ((CboTheme.SelectedItem as ComboBoxItem)?.Tag as string) ?? string.Empty;
+            BrandTheme = IsAngular ? string.Empty : ((CboTheme.SelectedItem as ComboBoxItem)?.Tag as string) ?? string.Empty;
             BrandColor = (TxtBrandColor.Text ?? string.Empty).Trim();
+            // The Angular client reads a colour as #rrggbb only, so a name such as "teal" is written out for it.
+            if (IsAngular && ParseColor(BrandColor) is System.Windows.Media.Color c) BrandColor = Hex(c.R, c.G, c.B);
             DialogResult = true;
             Close();
         }

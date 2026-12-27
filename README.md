@@ -12,8 +12,8 @@ This extension creates one without leaving the IDE.
 ## Create a project: **Extensions ▸ NetForge**
 
 **Extensions ▸ NetForge ▸ New NetForge Project…** is how you start a NetForge project in Visual Studio. It opens
-a guided dialog — pick an **edition**, **frontend** (React or Angular), **database**, **theme**, and **accent
-colour**, then name it. NetForge scaffolds locally and opens the ready-to-run solution. Press **F5** and the
+a guided dialog — pick an **edition**, **frontend** (React or Angular), **database**, **accent colour**, and
+a **theme** for React, then name it. NetForge scaffolds locally and opens the ready-to-run solution. Press **F5** and the
 ASP.NET Core server builds and runs, starting the client for you.
 
 ![NetForge dashboard](https://raw.githubusercontent.com/emonney/netforge-vs/HEAD/Resources/screenshots/dashboard-light.png)
@@ -28,7 +28,7 @@ ASP.NET Core server builds and runs, starting the client for you.
 - **Extensions ▸ NetForge ▸ New NetForge Project…** — the guided creation dialog. Scaffolds locally and opens
   the solution; **F5** runs the whole stack (the ASP.NET Core server starts the client).
 - **Pick your setup right in the dialog** — edition, frontend (**React 19 / Angular 22**), database (**SQLite /
-  PostgreSQL / SQL Server**), theme, and brand accent colour.
+  PostgreSQL / SQL Server**), brand accent colour, and a theme for React.
 - **Community scaffolds locally** with `dotnet new` — offline, instant, no sign-in. The extension detects your
   .NET SDK and installs the `NetForge.Templates` package the first time.
 - **A themed Pro showcase** — see exactly what Pro unlocks (screenshots + the full feature grid) inside the IDE,
@@ -42,6 +42,7 @@ ASP.NET Core server builds and runs, starting the client for you.
 
 - Visual Studio **2022 (17.x)** or **2026 (18.x)**.
 - The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for Community scaffolding & running.
+- [Node.js](https://nodejs.org) 22.12 or newer for React, 22.22 or newer for Angular.
 
 ## Community vs Pro
 
@@ -54,22 +55,22 @@ ASP.NET Core server builds and runs, starting the client for you.
 | 2FA/OAuth/sessions, uploads, export/import, jobs | — | ✅ |
 | PWA, tour, changelog, Sales demo domain | — | ✅ |
 
-The **Community** edition is scaffolded locally and is free forever under the MIT license. **Pro** is generated
-from the [configurator](https://netforge.ebenmonney.com/#configure) after you sign in and get a Pro plan. Prefer not to
-build it by hand? Describe your app in plain language and [**AI builds it for you**](https://netforge.ebenmonney.com/ai) —
-with a real senior developer backing every build. Configure it or let AI build it; either way you download a
-standard ASP.NET Core + React/Angular app you fully own, with no lock-in.
+The **Community** edition is scaffolded locally and is free forever under the MIT license. **Pro** is a paid license
+([what it includes](https://netforge.ebenmonney.com/pricing)): you pick your modules in the
+[configurator](https://netforge.ebenmonney.com/#configure), sign in, and download the project. Either way you get the
+source of a standard ASP.NET Core + React/Angular app that you own and can host anywhere, with no lock-in. Both come
+with written conventions (`CLAUDE.md` and `AGENTS.md`), so the AI assistant you already use can work in them.
 
 ## Getting started
 
 1. **Extensions ▸ NetForge ▸ New NetForge Project…**
-2. Choose **Community**, pick your frontend / database / theme / accent colour, name your app, and choose a folder.
+2. Choose **Community**, pick your frontend / database / accent colour, name your app, and choose a folder.
 3. Press **F5** — the ASP.NET Core server builds and runs, starting the client for you. Sign in with the
    seeded dev admin (credentials are in the project **README.md**).
 
 ## Links
 
-🌐 [Configurator](https://netforge.ebenmonney.com/#configure) · 🤖 [Have AI build it](https://netforge.ebenmonney.com/ai) · ▶ [Live demo](https://netforge-react.ebenmonney.com) · 📘 [Docs](https://docs.netforge.ebenmonney.com) · ✨ [Get Pro](https://netforge.ebenmonney.com/pricing)
+🌐 [Configurator](https://netforge.ebenmonney.com/#configure) · ▶ [Live demo](https://netforge-react.ebenmonney.com) · 📘 [Docs](https://docs.ebenmonney.com/netforge/) · ✨ [Get Pro](https://netforge.ebenmonney.com/pricing)
 
 ## Build from source
 
