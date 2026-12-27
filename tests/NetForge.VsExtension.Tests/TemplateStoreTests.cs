@@ -24,6 +24,9 @@ namespace NetForge.VsExtension.Tests
         {
             Directory.CreateDirectory(_work);
             Environment.SetEnvironmentVariable("DOTNET_CLI_HOME", Path.Combine(_work, "home"));
+            // Set by `dotnet test` and by nothing else. It hands our output to the helpers MSBuild leaves running, and
+            // then `dotnet new` seems to run until they end, 15 minutes later.
+            Environment.SetEnvironmentVariable("MSBUILDENSURESTDOUTFORTASKPROCESSES", null);
         }
 
         public void Dispose()
