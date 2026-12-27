@@ -78,7 +78,7 @@ Requires Visual Studio with the **Visual Studio extension development** workload
 `dotnet build` alone won't produce a `.vsix`. From a Developer prompt:
 
 ```
-msbuild NetForge.VsExtension.csproj /t:Restore;Build /p:Configuration=Release
+msbuild NetForge.VsExtension.csproj /restore /p:Configuration=Release
 ```
 
 The `.vsix` lands in `bin\Release\net48\`.
