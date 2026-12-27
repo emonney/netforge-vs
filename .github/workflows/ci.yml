@@ -26,17 +26,14 @@ jobs:
 
       - uses: microsoft/setup-msbuild@v2
 
-      # The README's own command, in a fresh clone: it once left people without a .vsix.
-      - name: Build as the README says
+      # The README's own commands, in a fresh clone: they once left people without a .vsix.
+      - name: Build and test as the README says
         run: |
-          $command = (Select-String -Path README.md -Pattern '^msbuild .+').Line
-          if (-not $command) { throw 'README.md gives no build command.' }
-          Invoke-Expression $command
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if (-not (Test-Path bin/Release/net48/NetForge.VsExtension.vsix)) { throw 'That command made no .vsix.' }
-
-      - name: Build the tests
-        run: msbuild tests/NetForge.VsExtension.Tests /restore /p:Configuration=Release /v:m
-
-      - name: Test
-        run: dotnet test tests/NetForge.VsExtension.Tests -c Release --no-build
+          $commands = (Select-String -Path README.md -Pattern '^(msbuild|dotnet test) .+').Line
+          if ($commands.Count -ne 3) { throw "README.md gives $($commands.Count) commands, not 3." }
+          foreach ($command in $commands) {
+            Write-Host "> $command"
+            Invoke-Expression $command
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            if (-not (Test-Path bin/Release/net48/NetForge.VsExtension.vsix)) { throw 'The first command made no .vsix.' }
+          }
