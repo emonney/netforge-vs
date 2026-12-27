@@ -6,7 +6,7 @@
   AFTER the .NET SDK targets. Without that final import the project compiles a DLL but never builds a .vsix.
 
   Build/package needs full MSBuild with the "Visual Studio extension development" workload. From a Developer
-  prompt:  msbuild NetForge.VsExtension.csproj /t:Restore /t:Build /p:Configuration=Release
+  prompt:  msbuild NetForge.VsExtension.csproj /restore /p:Configuration=Release
   The .vsix lands in bin\Release\net48\.
 -->
 <Project>
@@ -38,6 +38,8 @@
     <StartArguments>/rootsuffix Exp</StartArguments>
     <!-- Take full control of non-code items so explicit Resource/Content includes don't collide. -->
     <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <!-- The tests are a project of their own below this folder. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -80,6 +82,10 @@
     <Content Include="Templates\*.nupkg">
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetForge.VsExtension.Tests" />
   </ItemGroup>
 
   <!-- Images shown inside the WPF dialogs (embedded as WPF resources, addressable via pack URIs). -->

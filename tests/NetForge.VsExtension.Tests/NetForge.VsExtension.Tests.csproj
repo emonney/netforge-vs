@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Build with full MSBuild, like the extension: msbuild tests\NetForge.VsExtension.Tests /restore /p:Configuration=Release
+       Then run them: vstest.console.exe tests\NetForge.VsExtension.Tests\bin\Release\net48\NetForge.VsExtension.Tests.dll -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <!-- Test names say what holds, not that they're awaited. -->
+    <NoWarn>$(NoWarn);VSTHRD200</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
+    <!-- With its runtime files, which Visual Studio provides for the extension itself: the dialogs need them. -->
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.0.32112.339" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Web.Extensions" />
+    <ProjectReference Include="..\..\NetForge.VsExtension.csproj" />
+    <None Update="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Templates\*.nupkg" LinkBase="Templates" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

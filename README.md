@@ -81,7 +81,12 @@ Requires Visual Studio with the **Visual Studio extension development** workload
 msbuild NetForge.VsExtension.csproj /restore /p:Configuration=Release
 ```
 
-The `.vsix` lands in `bin\Release\net48\`.
+The `.vsix` lands in `bin\Release\net48\`. The tests open that file, so run them after it:
+
+```
+msbuild tests\NetForge.VsExtension.Tests /restore /p:Configuration=Release
+dotnet test tests\NetForge.VsExtension.Tests -c Release --no-build
+```
 
 ## License
 

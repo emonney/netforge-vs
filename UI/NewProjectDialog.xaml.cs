@@ -83,6 +83,8 @@ namespace NetForge.VsExtension.UI
                     error = "Choose a location.";
                 else if (!Directory.Exists(loc))
                     error = "That location doesn't exist.";
+                else if (!string.IsNullOrWhiteSpace(TxtBrandColor.Text) && ParseColor(TxtBrandColor.Text) == null)
+                    error = "Enter a colour like #4f46e5, or leave it blank.";
                 else
                 {
                     var target = Path.Combine(loc, name);
@@ -96,7 +98,11 @@ namespace NetForge.VsExtension.UI
             BtnPrimary.IsEnabled = error == null;
         }
 
-        private void BrandColor_Changed(object sender, TextChangedEventArgs e) => UpdateSwatch();
+        private void BrandColor_Changed(object sender, TextChangedEventArgs e)
+        {
+            UpdateSwatch();
+            Revalidate();
+        }
 
         private void UpdateSwatch()
         {
@@ -149,9 +155,8 @@ namespace NetForge.VsExtension.UI
             Frontend = ((CboFrontend.SelectedItem as ComboBoxItem)?.Tag as string) ?? "react";
             Database = ((CboDatabase.SelectedItem as ComboBoxItem)?.Tag as string) ?? "sqlite";
             BrandTheme = IsAngular ? string.Empty : ((CboTheme.SelectedItem as ComboBoxItem)?.Tag as string) ?? string.Empty;
-            BrandColor = (TxtBrandColor.Text ?? string.Empty).Trim();
-            // The Angular client reads a colour as #rrggbb only, so a name such as "teal" is written out for it.
-            if (IsAngular && ParseColor(BrandColor) is System.Windows.Media.Color c) BrandColor = Hex(c.R, c.G, c.B);
+            // The template takes a colour as #rrggbb, so a name such as "teal" is written out for it.
+            BrandColor = ParseColor(TxtBrandColor.Text) is System.Windows.Media.Color c ? Hex(c.R, c.G, c.B) : string.Empty;
             DialogResult = true;
             Close();
         }
