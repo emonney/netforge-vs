@@ -24,6 +24,8 @@ namespace NetForge.VsExtension.Tests
         {
             Directory.CreateDirectory(_work);
             Environment.SetEnvironmentVariable("DOTNET_CLI_HOME", Path.Combine(_work, "home"));
+            // Or .NET adds each new home to the user's PATH in Windows, for good.
+            Environment.SetEnvironmentVariable("DOTNET_ADD_GLOBAL_TOOLS_TO_PATH", "false");
             // Set by `dotnet test` and by nothing else. It hands our output to the helpers MSBuild leaves running, and
             // then `dotnet new` seems to run until they end, 15 minutes later.
             Environment.SetEnvironmentVariable("MSBUILDENSURESTDOUTFORTASKPROCESSES", null);
